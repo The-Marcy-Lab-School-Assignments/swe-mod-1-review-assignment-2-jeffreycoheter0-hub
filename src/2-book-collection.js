@@ -11,5 +11,23 @@ const bookInventory = {
 // "Beloved: 5 copies available"
 // etc...
 
+const copiesAvailable = (object) => {
+  Object.keys(object).forEach(key => {
+    console.log(`${key}: ${object[key]} copies available`);
+  });
+};
+
+copiesAvailable(bookInventory);
+
 // Part B: Calculate and log the total number of books across all titles (should be 15)
 // Hint: You'll need a variable to keep track of the running total as you loop through the keys
+
+const totalBooks = (object) => {
+  let total = 0;
+  Object.values(object).forEach(value => {
+    total += value;
+  });
+  console.log(`There are a total of ${total} books`);
+};
+
+totalBooks(bookInventory);

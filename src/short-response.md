@@ -26,16 +26,23 @@ Part B: How would you modify the code so that reassigning `playlist2.songCount` 
 
 ### Response 1
 
-Your response...
+***Part A:***
+What will be logged into the console is `songCount: 15`. `playlist2` uses the **reference** of `playlist1`, meaning the original object is **mutable**.
+
+**Part B:**
+I would use the method name `structuredClone`. It makes a **TRUE** copy of the object, not referencing the original.
 
 **Corrected Code:**
 
 ```js
 // fix this!
 const playlist1 = { name: "My Favorites", songCount: 10 };
-const playlist2 = playlist1;
+const playlist2 = structuredClone(playlist1);
 playlist2.songCount = 15;
 console.log(playlist1.songCount);
+
+// playlist1 will print: { name: "My Favorites", songCount: 10 }
+// playlist2 will print : { name: "My Favorites", songCount: 15 }
 ```
 
 ---
@@ -60,7 +67,17 @@ For each task below, identify which array method (forEach, filter, map, find, or
 
 ### Response 2
 
-Your response...
+**1:**
+I would use `filter()` to get an array of students who scored above 85. **Filter** creates an array of a given array that passes an argument.
+
+**2:**
+To update Destiny's grade to a 90, `find()` is a good method to use. When making the argument, you would check to see `if` a students name is **strict equal** to `"Destiny"`. And if the argument is **true**, then update `grade` to `90`.
+
+**3:**
+To calculate the average grade of all the students, `reduce()` is the perfect method. You can name the **accumulator** to "total", and the **currentValue** to "currGrade". Adding "currGrade.grade" to each total of "currGrade", starting value is set to "0".
+
+**4:**
+To create an array of strings, `map()` is a great method to use. Since you want to make a new format, map lets you completely modify the original array without mutating the original.
 
 ---
 
@@ -82,7 +99,7 @@ console.log(upperCaseLetters);
 
 ### Response 3
 
-Your response...
+
 
 ---
 
@@ -111,4 +128,11 @@ const grandTotal = orders.reduce((sum, order) => {
 
 ### Response 4
 
-Your response...
+**Part A:**
+`grandTotal` will equal to `135`.
+
+**Part B:**
+The `0` at the end of the reduce method means the starting value in which the argument will run. It is important because without a starting value, the code will start from the first number in the array.
+
+**Part C:**
+In the first iteration of reduce, the value of the sum will equal to `0`. The value of `order` is `45`. And `sum` is changed to `45`, because `0 + 45 = 45`.
