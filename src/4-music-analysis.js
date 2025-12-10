@@ -8,7 +8,8 @@ const songs = [
 ];
 
 // A: Use filter to create a new array called `hitSongs` containing only songs with more than 3 million streams.
-const hitSongs = undefined;
+const hitSongs = songs.filter(song => song.streams > 3000000);
+console.log(hitSongs);
 
 // B: Use map to create an array called `songTitles` containing just the titles of all songs.
 const songTitles = undefined;
