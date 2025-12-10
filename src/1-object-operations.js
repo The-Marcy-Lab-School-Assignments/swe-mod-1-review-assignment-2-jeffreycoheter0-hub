@@ -14,3 +14,11 @@ cart.itemCount = 3
 delete cart.customerName;
 
 console.log(cart);
+
+const letters = ['a', 'b', 'c', 'd'];
+const capitalize = (str) => str.toUpperCase();
+
+const upperCaseLetters = letters.map(capitalize());
+// Uncaught TypeError: Cannot read properties of undefined (reading 'toUpperCase')
+
+console.log(upperCaseLetters);
